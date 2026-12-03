@@ -1,0 +1,11 @@
+from ledger import Ledger, InsufficientFunds
+l = Ledger(); l.open("bank", allow_negative=True); l.open("alice"); l.open("bob")
+print("fund alice 1000   ->", l.transfer("fund-1", "bank", "alice", 1000))
+print("alice->bob 300    ->", l.transfer("pay-1", "alice", "bob", 300))
+print("retry same key    ->", l.transfer("pay-1", "alice", "bob", 300), "(no double charge)")
+try: l.transfer("pay-2", "alice", "bob", 5000)
+except InsufficientFunds: print("alice->bob 5000   -> rejected, overdraft")
+try: l.transfer("pay-1", "alice", "bob", 301)
+except ValueError as e: print("same key, new amt -> rejected:", e)
+print("balances          ->", {a: l.balance(a) for a in ("bank", "alice", "bob")})
+print("reconcile ok      ->", l.reconcile())
