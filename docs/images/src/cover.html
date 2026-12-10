@@ -1,13 +1,9 @@
-<!doctype html><meta charset=utf-8><style>*{box-sizing:border-box;margin:0}body{background:#0F172A;color:#F8FAFC;font-family:Inter,system-ui,-apple-system,sans-serif;width:1280px;height:640px;padding:64px;position:relative;overflow:hidden}
-.chip{display:inline-block;color:#38BDF8;border:2px solid #38BDF8;border-radius:999px;padding:6px 18px;margin-right:12px;font-size:22px}
-.term{background:#1E293B;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);overflow:hidden}
-.bar{background:#0b1222;height:38px;display:flex;align-items:center;padding-left:16px;gap:8px}.bar i{width:12px;height:12px;border-radius:50%;background:#475569;display:block}
-pre{font:17px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:#F8FAFC;padding:24px 28px;white-space:pre-wrap;word-break:break-word}.m{color:#94A3B8}</style><div style="width:544px;position:absolute;left:64px;top:64px;height:512px;display:flex;flex-direction:column;justify-content:center">
-<div style="font-size:72px;font-weight:800;line-height:1.05">Payments Ledger</div>
-<div style="font-size:28px;color:#94A3B8;margin:24px 0 32px;line-height:1.35">Double-entry transfers that never double-charge.</div><div><span class="chip">Python</span><span class="chip">SQLite</span><span class="chip">unittest</span></div></div>
-<div style="position:absolute;right:64px;top:170px;width:560px"><div class="term"><div class="bar"><i></i><i></i><i></i></div><pre><span class="m">$ python3 demo.py</span>
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="glass.css"><style>body{width:1280px;height:640px;}</style></head><body><div style="display:flex;height:100%;padding:56px 64px;gap:40px;align-items:center">
+<div style="flex:0 0 500px"><div class="title" style="font-size:78px;line-height:1.02">Payments Ledger</div>
+<div class="muted" style="font-size:27px;line-height:1.4;margin:20px 0 28px">Double-entry transfers that never double-charge.</div><span class="chip">Python</span><span class="chip">SQLite</span><span class="chip">unittest</span></div>
+<div style="flex:1;min-width:0"><div class="glass term" style="border-radius:22px"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">demo.py</span></div><pre style="font-size:17px;padding:24px 26px"><span class="m">$ python3 demo.py</span>
 fund alice 1000   -&gt; applied
 alice-&gt;bob 300    -&gt; applied
 retry same key    -&gt; replayed (no double charge)
-alice-&gt;bob 5000   -&gt; rejected, overdraft</pre></div></div>
-<div style="position:absolute;left:64px;top:36px;color:#94A3B8;font-size:20px">Alaap Joshi</div>
+alice-&gt;bob 5000   -&gt; rejected, overdraft</pre></div></div></div>
+<div class="muted" style="position:absolute;left:64px;bottom:30px;font-size:19px">Alaap Joshi</div></body></html>
